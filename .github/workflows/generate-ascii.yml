@@ -1,0 +1,21 @@
+name: Generate Ascii Artwork
+
+on:
+  push
+
+jobs:
+    ascii_job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
+            
+          - name: Generate Ascii Artwork
+            run: |
+              echo "Generating Ascii Artwork"
+              echo "########################"
+              sudo apt-get install -y cowsay
+              cowsay -f dragon "Run for cover, I am a dragon!" >> dragon.txt
+              grep -i "dragon" dragon.txt
+              cat dragon.txt
+              ls -ltra
